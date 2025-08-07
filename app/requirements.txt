@@ -1,0 +1,6 @@
+autogenstudio
+autogen-agentchat
+autogen-ext[openai,anthropic]
+python-dotenv
+streamlit
+pypdf

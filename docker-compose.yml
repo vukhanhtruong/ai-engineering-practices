@@ -1,21 +1,20 @@
-volumes:
-  ollama-data:
-    driver: local
-
 services:
-  ollama:
+  python:
     build:
-      context: ./ollama
+      context: .
       dockerfile: Dockerfile
     volumes:
-      - ollama-data:/root/.ollama
+      - ./app:/app
+      - ./.env:/app/.env
+      - ./.streamlit:/app/.streamlit
+    working_dir: /app
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
     ports:
-      - "11434:11434"
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: 1
-              capabilities: [gpu]
-    restart: unless-stopped
+      - "8501:8501"
+    command: >
+      streamlit run /app/app.py
+        --server.address=0.0.0.0
+        --server.port=8501
+        --server.headless=true
